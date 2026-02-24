@@ -25,7 +25,6 @@ function handleJobClick(event){
         const jobDiv = event.target.closest('.bg-white');
         const delCompany = jobDiv.querySelector('.company-name').innerText;
 
-        // Remove from lists if exists
         interviewList = interviewList.filter(item => item.companyName !== delCompany);
         rejectedList = rejectedList.filter(item => item.companyName !== delCompany);
 
@@ -111,7 +110,6 @@ function toggleStyle(id){
     }
 }
 
-
 function renderRejected(){
     filterSection.innerHTML = '';
     if(rejectedList.length === 0){
@@ -167,8 +165,6 @@ function renderInterview(){
         filterSection.appendChild(div);
     }
 }
-
-
 
 function updateInterview(){ interviewCount.innerText = interviewList.length; }
 function updateRejected(){ rejectedCount.innerText = rejectedList.length; }

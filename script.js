@@ -3,14 +3,12 @@ let interviewCount = document.getElementById('interview-count');
 let rejectedCount = document.getElementById('rejected-count');
 let sectionJobCount = document.getElementById('section-job-count');
 
-
 const jobContainerId = document.getElementById('job-container-id');
 const filterSection = document.getElementById('filter-section');
 
 const allBtn = document.getElementById('all-btn');
 const interviewBtn = document.getElementById('interview-btn');
 const rejectedBtn = document.getElementById('rejected-btn');
-
 
 let interviewList = [];
 let rejectedList = [];
@@ -22,10 +20,12 @@ function totalJobCount(){
 totalJobCount();
 
 function handleJobClick(event){
+
     if(event.target.closest('.right')){
         const jobDiv = event.target.closest('.bg-white');
         const delCompany = jobDiv.querySelector('.company-name').innerText;
 
+        // Remove from lists if exists
         interviewList = interviewList.filter(item => item.companyName !== delCompany);
         rejectedList = rejectedList.filter(item => item.companyName !== delCompany);
 
@@ -111,6 +111,7 @@ function toggleStyle(id){
     }
 }
 
+
 function renderRejected(){
     filterSection.innerHTML = '';
     if(rejectedList.length === 0){
@@ -167,13 +168,15 @@ function renderInterview(){
     }
 }
 
+
+
 function updateInterview(){ interviewCount.innerText = interviewList.length; }
 function updateRejected(){ rejectedCount.innerText = rejectedList.length; }
 
 function showNoJobs(){
     filterSection.innerHTML = `
         <div class="bg-white mt-7 text-center p-5 rounded-md mx-4">
-            <img src="/B13-A4-PH-Job-Tracker/jobs.png" class="mx-auto" alt="No Jobs">
+            <img src="./B13-A4-PH-Job-Tracker/jobs.png" class="mx-auto" alt="No Jobs">
             <h2 class="text-[#002C5C] font-bold text-[20px] mt-3">No Jobs Available</h2>
             <p class="text-[#64748B]">Check back soon for new job opportunities</p>
         </div>

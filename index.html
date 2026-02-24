@@ -6,14 +6,22 @@
     <title>Job Application Tracker</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <style>
         *{
              font-family: "Outfit", sans-serif;
         }
     </style>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    
+
 </head>
 <body>
     <header class="md:w-[70%] mx-auto bg-base-300 space-y-4 pb-3 border-b border-amber-50 mb-6">
@@ -36,6 +44,7 @@
     </header>
 
     <section class="md:w-[70%] mx-auto bg-base-300">
+
         <div class="section-title flex justify-between p-3 mb-3">
             <h2>Available Jobs</h2>
             <p id="section-job-count">0 Jobs</p>
@@ -48,6 +57,7 @@
         </div>
 
         <div id="job-container-id" class="job-container">
+
             <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
             <div class="left space-y-2">
                 <h2 class="company-name text-[#002C5C] font-bold text-[20px]">Mobile First Corp</h2>
@@ -65,7 +75,6 @@
             </div>
         </div>
 
-
          <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
             <div class="left space-y-2">
                 <h2 class="company-name text-[#002C5C] font-bold text-[20px]">WebFlow Agency</h2>
@@ -73,6 +82,57 @@
                 <p class="job-type">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
                 <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
                 <p class="job-desc">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+
+                <button class="interview btn btn-success">Interview</button>
+                <button class="rejected btn btn-error">Rejected</button>
+            </div>
+
+            <div class="right">
+                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+
+        <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
+            <div class="left space-y-2">
+                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">DataViz Solutions</h2>
+                <p class="job-title">Data Visualization Specialist</p>
+                <p class="job-type">Boston, MA • Full-time • $125,000 - $165,000</p>
+                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
+                <p class="job-desc">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
+
+                <button class="interview btn btn-success">Interview</button>
+                <button class="rejected btn btn-error">Rejected</button>
+            </div>
+
+            <div class="right">
+                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+
+         <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
+            <div class="left space-y-2">
+                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">Innovation Labs</h2>
+                <p class="job-title">UI/UX Engineer</p>
+                <p class="job-type">Austin, TX • Full-time • $110,000 - $150,000</p>
+                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
+                <p class="job-desc">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
+
+                <button class="interview btn btn-success">Interview</button>
+                <button class="rejected btn btn-error">Rejected</button>
+            </div>
+
+            <div class="right">
+                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+
+        <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
+            <div class="left space-y-2">
+                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">StartupXYZ</h2>
+                <p class="job-title">Full Stack Engineer</p>
+                <p class="job-type">Remote • Full-time • $120,000 - $160,000</p>
+                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
+                <p class="job-desc">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
 
                 <button class="interview btn btn-success">Interview</button>
                 <button class="rejected btn btn-error">Rejected</button>
@@ -98,23 +158,6 @@
             <div class="right">
                 <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
             </div>
-        </div>  
-
-        <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
-            <div class="left space-y-2">
-                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">DataViz Solutions</h2>
-                <p class="job-title">Data Visualization Specialist</p>
-                <p class="job-type">Boston, MA • Full-time • $125,000 - $165,000</p>
-                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
-                <p class="job-desc">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
-
-                <button class="interview btn btn-success">Interview</button>
-                <button class="rejected btn btn-error">Rejected</button>
-            </div>
-
-            <div class="right">
-                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
-            </div>
         </div>
 
         <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
@@ -124,40 +167,6 @@
                 <p class="job-type">New York, NY • Full-time • $130,000 - $170,00</p>
                 <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
                 <p class="job-desc">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
-
-                <button class="interview btn btn-success">Interview</button>
-                <button class="rejected btn btn-error">Rejected</button>
-            </div>
-
-            <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
-            <div class="left space-y-2">
-                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">Innovation Labs</h2>
-                <p class="job-title">UI/UX Engineer</p>
-                <p class="job-type">Austin, TX • Full-time • $110,000 - $150,000</p>
-                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
-                <p class="job-desc">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
-
-                <button class="interview btn btn-success">Interview</button>
-                <button class="rejected btn btn-error">Rejected</button>
-            </div>
-
-            <div class="right">
-                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
-            </div>
-        </div>
-
-            <div class="right">
-                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
-            </div>
-        </div>
-
-        <div class="bg-white mt-7 flex justify-between p-4 rounded-md mx-4 ">
-            <div class="left space-y-2">
-                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">StartupXYZ</h2>
-                <p class="job-title">Full Stack Engineer</p>
-                <p class="job-type">Remote • Full-time • $120,000 - $160,000</p>
-                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Not Applied</p> <!--Status-->
-                <p class="job-desc">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
 
                 <button class="interview btn btn-success">Interview</button>
                 <button class="rejected btn btn-error">Rejected</button>
@@ -184,20 +193,20 @@
                 <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
             </div>
         </div>
-        </div>  
-    
+
+        </div>
+
         <section id="filter-section" class="hidden">
 
         </section>
 
         <div id="no-job" class="bg-white mt-7 hidden">
-            <img src="./B13-A4-PH-Job-Tracker/jobs.png" alt="" class="mx-auto">
+            <img src="./jobs.png" alt="" class="mx-auto">
             <h2 class="text-[#002C5C] font-bold text-[20px] text-center">No Jobs Available</h2>
             <p class="text-center text-[#64748B]">Check back soon for new job opportunities</p>
         </div>
 
     </section>
-
     <script src="script.js"></script>
 
 </body>

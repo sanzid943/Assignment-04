@@ -3,9 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Job</title>
+    <title>Job Application Tracker</title>
 </head>
 <body>
-    <p>Testing</p>
+    <header class="md:w-[70%] mx-auto bg-base-300 space-y-4 pb-3 border-b border-amber-50 mb-6">
+        <h2 class="text-[#002C5C] text-3xl md:text-5xl font-bold">Job Application Tracker</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 md:justify-between gap-2 md:px-2">
+            <div class="bg-white p-4 rounded-[10px]">
+                <p class="text-[#323B49] text-2xl">Total</p>
+                <p id="total-count" class="font-bold text-[18px]">0</p>
+            </div>
+            <div  class="bg-white p-4 rounded-[10px]">
+                <p class="text-[#323B49] text-2xl">Interview</p>
+                <p id="interview-count" class="font-bold text-[18px] text-green-600">0</p>
+            </div>
+            <div  class="bg-white p-4 rounded-[10px]">
+                <p class="text-[#323B49] text-2xl">Rejected</p>
+                <p id="rejected-count" class="font-bold text-[18px] text-red-600">0</p>
+            </div>
+        </div>
+    </header>
 </body>
 </html>

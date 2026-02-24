@@ -1,26 +1,3 @@
-function toggleStyle(id){
-    allBtn.classList.remove('btn-primary');
-    interviewBtn.classList.remove('btn-primary');
-    rejectedBtn.classList.remove('btn-primary');
-
-    const clickedBtn = document.getElementById(id);
-    clickedBtn.classList.add('btn-primary');
-
-    if(id=='interview-btn'){
-        jobContainerId.classList.add('hidden'); 
-        filterSection.classList.remove('hidden');
-        renderInterview();
-    }else if(id == 'rejected-btn'){
-        jobContainerId.classList.add('hidden'); 
-        filterSection.classList.remove('hidden');
-        renderRejected();
-    }
-    else if(id=='all-btn'){
-        jobContainerId.classList.remove('hidden');
-        filterSection.classList.add('hidden');
-    }
-}
-
 let totalCount = document.getElementById('total-count');
 let interviewCount = document.getElementById('interview-count');
 let rejectedCount = document.getElementById('rejected-count');
@@ -43,8 +20,6 @@ function totalJobCount(){
     sectionJobCount.innerText = jobContainerId.children.length;
 }
 totalJobCount();
-
-//Job container
 
 function handleJobClick(event){
     if(event.target.closest('.right')){
@@ -113,3 +88,104 @@ function handleJobClick(event){
     }
 }
 
+function toggleStyle(id){
+    allBtn.classList.remove('btn-primary');
+    interviewBtn.classList.remove('btn-primary');
+    rejectedBtn.classList.remove('btn-primary');
+
+    const clickedBtn = document.getElementById(id);
+    clickedBtn.classList.add('btn-primary');
+
+    if(id=='interview-btn'){
+        jobContainerId.classList.add('hidden'); 
+        filterSection.classList.remove('hidden');
+        renderInterview();
+    }else if(id == 'rejected-btn'){
+        jobContainerId.classList.add('hidden'); 
+        filterSection.classList.remove('hidden');
+        renderRejected();
+    }
+    else if(id=='all-btn'){
+        jobContainerId.classList.remove('hidden');
+        filterSection.classList.add('hidden');
+    }
+}
+
+function renderRejected(){
+    filterSection.innerHTML = '';
+    if(rejectedList.length === 0){
+        showNoJobs();
+        return;
+    }
+
+    for(let job of rejectedList){
+        const div = document.createElement('div');
+        div.className = 'bg-white mt-7 flex justify-between p-4 rounded-md mx-4';
+        div.innerHTML = `
+            <div class="left space-y-2">
+                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">${job.companyName}</h2>
+                <p class="job-title">${job.jobTitle}</p>
+                <p class="job-type">${job.jobType}</p>
+                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Rejected</p>
+                <p class="job-desc">${job.jobDesc}</p>
+                <button class="interview btn btn-success">Interview</button>
+                <button class="rejected btn btn-error">Rejected</button>
+            </div>
+            <div class="right">
+                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `;
+        filterSection.appendChild(div);
+    }
+}
+
+function renderInterview(){
+    filterSection.innerHTML = '';
+    if(interviewList.length === 0){
+        showNoJobs();
+        return;
+    }
+
+    for(let job of interviewList){
+        const div = document.createElement('div');
+        div.className = 'bg-white mt-7 flex justify-between p-4 rounded-md mx-4';
+        div.innerHTML = `
+            <div class="left space-y-2">
+                <h2 class="company-name text-[#002C5C] font-bold text-[20px]">${job.companyName}</h2>
+                <p class="job-title">${job.jobTitle}</p>
+                <p class="job-type">${job.jobType}</p>
+                <p class="job-status bg-base-300 inline-block p-3 rounded-[5px]">Interview</p>
+                <p class="job-desc">${job.jobDesc}</p>
+                <button class="interview btn btn-success">Interview</button>
+                <button class="rejected btn btn-error">Rejected</button>
+            </div>
+            <div class="right">
+                <button class="btn rounded-full btn-error"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `;
+        filterSection.appendChild(div);
+    }
+}
+
+function updateInterview(){ interviewCount.innerText = interviewList.length; }
+function updateRejected(){ rejectedCount.innerText = rejectedList.length; }
+
+function showNoJobs(){
+    filterSection.innerHTML = `
+        <div class="bg-white mt-7 text-center p-5 rounded-md mx-4">
+            <img src="/B13-A4-PH-Job-Tracker/jobs.png" class="mx-auto" alt="No Jobs">
+            <h2 class="text-[#002C5C] font-bold text-[20px] mt-3">No Jobs Available</h2>
+            <p class="text-[#64748B]">Check back soon for new job opportunities</p>
+        </div>
+    `;
+}
+
+function checkNoJobs(){
+    if(jobContainerId.children.length === 0){
+        filterSection.innerHTML = '';
+        showNoJobs();
+    }
+}
+
+jobContainerId.addEventListener('click', handleJobClick);
+filterSection.addEventListener('click', handleJobClick);
